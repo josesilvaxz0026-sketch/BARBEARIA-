@@ -17,7 +17,7 @@ import { MyAppointmentsModal } from './components/MyAppointmentsModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminPortal } from './components/admin/AdminPortal';
 import { BarberService, BarberStaff } from './types';
-import { Phone, Calendar, Scissors } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 function BarberAppContent() {
   const { isAdminLoggedIn, shopInfo, services } = useBarber();
@@ -63,7 +63,7 @@ function BarberAppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090a0d] text-neutral-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300 relative">
+    <div className="min-h-screen overflow-x-clip bg-[#090a0d] text-neutral-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300 relative">
       {/* Fixed Background Brand Watermark */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center">
         {/* Ambient subtle golden glow */}
@@ -118,28 +118,19 @@ function BarberAppContent() {
         />
       </div>
 
-      {/* Floating Action Buttons for Client Ease */}
-      <div className="fixed bottom-5 right-5 z-30 flex flex-col gap-2.5 items-end">
-        {/* Direct WhatsApp Contact Button */}
+      {/* Single Compact Floating WhatsApp Button (respects safe-area and never covers Hero buttons) */}
+      <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30">
         <a
           href={`https://wa.me/55${shopInfo.whatsapp.replace(/\D/g, '')}`}
           target="_blank"
           rel="noopener noreferrer"
           title="Falar no WhatsApp da Barbearia"
-          className="flex items-center gap-2 p-3 sm:px-4 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-2xl shadow-emerald-600/40 hover:scale-105 active:scale-95 transition-all"
+          aria-label="Falar no WhatsApp da Barbearia"
+          className="flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-2xl shadow-emerald-600/40 hover:scale-105 active:scale-95 transition-all"
         >
-          <Phone className="w-5 h-5 sm:w-4 sm:h-4" />
+          <Phone className="w-5 h-5 sm:w-4 sm:h-4 shrink-0" />
           <span className="hidden sm:inline">WhatsApp ({shopInfo.whatsappFormatted})</span>
         </a>
-
-        {/* Quick Mobile Booking Bar */}
-        <button
-          onClick={handleOpenGeneralBooking}
-          className="sm:hidden flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-neutral-950 font-extrabold text-xs uppercase tracking-wider shadow-2xl shadow-amber-500/30 active:scale-95 transition-all"
-        >
-          <Calendar className="w-4 h-4" />
-          <span>Agendar Horário</span>
-        </button>
       </div>
 
       {/* Modals */}

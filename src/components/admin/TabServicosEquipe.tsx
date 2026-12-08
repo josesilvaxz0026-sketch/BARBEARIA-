@@ -238,47 +238,47 @@ export const TabServicosEquipe: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Section Switcher & Action Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 bg-neutral-900 p-1.5 rounded-2xl border border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-1.5 bg-neutral-900 p-1.5 rounded-2xl border border-neutral-800 w-full sm:w-auto">
           <button
             onClick={() => setActiveSection('equipe')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`flex-1 sm:flex-initial justify-center px-3 sm:px-4 min-h-[40px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeSection === 'equipe'
                 ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            <User className="w-3.5 h-3.5" />
-            <span>Equipe de Barbeiros ({staff.length})</span>
+            <User className="w-3.5 h-3.5 shrink-0" />
+            <span>Equipe ({staff.length})</span>
           </button>
 
           <button
             onClick={() => setActiveSection('servicos')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`flex-1 sm:flex-initial justify-center px-3 sm:px-4 min-h-[40px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
               activeSection === 'servicos'
                 ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            <Scissors className="w-3.5 h-3.5" />
-            <span>Serviços & Preços ({services.length})</span>
+            <Scissors className="w-3.5 h-3.5 shrink-0" />
+            <span>Serviços ({services.length})</span>
           </button>
         </div>
 
         {activeSection === 'equipe' ? (
           <button
             onClick={handleOpenCreateBarber}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>Adicionar Barbeiro</span>
           </button>
         ) : (
           <button
             onClick={handleOpenCreateService}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>Novo Serviço</span>
           </button>
         )}
@@ -287,11 +287,11 @@ export const TabServicosEquipe: React.FC = () => {
       {/* SECTION 1: EQUIPE DE BARBEIROS (Com foto de perfil, enquadramento e horários) */}
       {activeSection === 'equipe' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {staff.map((barber) => (
               <div
                 key={barber.id}
-                className={`p-6 rounded-3xl border transition-all flex flex-col justify-between ${
+                className={`p-4 sm:p-6 rounded-3xl border transition-all flex flex-col justify-between ${
                   barber.active
                     ? 'bg-neutral-900/90 border-neutral-800 hover:border-amber-500/40 shadow-xl'
                     : 'bg-neutral-950/80 border-neutral-900 opacity-60'
@@ -591,8 +591,8 @@ export const TabServicosEquipe: React.FC = () => {
 
       {/* COMPREHENSIVE BARBER CREATION / EDITING MODAL (COM HORÁRIOS E DIAS) */}
       {isBarberModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-          <div className="relative w-full max-w-xl bg-[#0f1117] border border-neutral-800 rounded-3xl p-6 shadow-2xl my-auto text-neutral-100 flex flex-col space-y-4 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+          <div className="relative w-full max-w-xl bg-[#0f1117] border border-neutral-800 rounded-3xl p-4 sm:p-6 shadow-2xl my-auto text-neutral-100 flex flex-col space-y-4 max-h-[90dvh] overflow-y-auto">
             <div className="border-b border-neutral-800 pb-3">
               <h3 className="font-heading text-lg font-bold text-white uppercase">
                 {editingBarber ? `Editar: ${editingBarber.name}` : 'Cadastrar Novo Barbeiro'}

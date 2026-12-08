@@ -190,45 +190,45 @@ export const TabEstoque: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Top Indicators */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <div className="flex items-center justify-between text-neutral-400 text-xs">
-            <span>Total de Itens</span>
-            <Package className="w-4 h-4 text-amber-400" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <div className="flex items-center justify-between text-neutral-400 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Total de Itens</span>
+            <Package className="w-4 h-4 text-amber-400 shrink-0" />
           </div>
-          <p className="text-2xl font-black text-white font-accent mt-1">
-            {inventory.length} cadastrados
+          <p className="text-xl sm:text-2xl font-black text-white font-accent mt-1">
+            {inventory.length} <span className="text-xs font-sans font-medium text-neutral-400">itens</span>
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <div className="flex items-center justify-between text-neutral-400 text-xs">
-            <span>Estoque Baixo / Reposição</span>
-            <AlertTriangle className={`w-4 h-4 ${lowStockItems.length > 0 ? 'text-rose-400 animate-pulse' : 'text-emerald-400'}`} />
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <div className="flex items-center justify-between text-neutral-400 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Estoque Baixo</span>
+            <AlertTriangle className={`w-4 h-4 shrink-0 ${lowStockItems.length > 0 ? 'text-rose-400' : 'text-emerald-400'}`} />
           </div>
-          <p className={`text-2xl font-black font-accent mt-1 ${lowStockItems.length > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
-            {lowStockItems.length} {lowStockItems.length === 1 ? 'item crítico' : 'itens críticos'}
+          <p className={`text-xl sm:text-2xl font-black font-accent mt-1 ${lowStockItems.length > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+            {lowStockItems.length} {lowStockItems.length === 1 ? 'crítico' : 'críticos'}
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <div className="flex items-center justify-between text-neutral-400 text-xs">
-            <span>Valor em Estoque (Custo)</span>
-            <DollarSign className="w-4 h-4 text-emerald-400" />
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <div className="flex items-center justify-between text-neutral-400 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Valor Custo</span>
+            <DollarSign className="w-4 h-4 text-emerald-400 shrink-0" />
           </div>
-          <p className="text-2xl font-black text-white font-accent mt-1">
+          <p className="text-xl sm:text-2xl font-black text-white font-accent mt-1 truncate">
             R$ {totalStockValue.toFixed(2).replace('.', ',')}
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <div className="flex items-center justify-between text-neutral-400 text-xs">
-            <span>Potencial Revenda</span>
-            <TrendingUp className="w-4 h-4 text-sky-400" />
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <div className="flex items-center justify-between text-neutral-400 text-[11px] sm:text-xs gap-1">
+            <span className="truncate">Potencial Revenda</span>
+            <TrendingUp className="w-4 h-4 text-sky-400 shrink-0" />
           </div>
-          <p className="text-2xl font-black text-sky-400 font-accent mt-1">
+          <p className="text-xl sm:text-2xl font-black text-sky-400 font-accent mt-1 truncate">
             R$ {totalRetailPotential.toFixed(2).replace('.', ',')}
           </p>
         </div>
@@ -251,42 +251,42 @@ export const TabEstoque: React.FC = () => {
 
           <button
             onClick={generateSupplierOrder}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-md shadow-emerald-600/20"
+            className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-md shadow-emerald-600/20 whitespace-nowrap"
           >
-            <Share2 className="w-3.5 h-3.5" />
+            <Share2 className="w-3.5 h-3.5 shrink-0" />
             <span>Gerar Pedido no WhatsApp</span>
           </button>
         </div>
       )}
 
       {/* Tabs (Produtos vs Movimentações) & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 bg-neutral-900 p-1 rounded-xl border border-neutral-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-1.5 bg-neutral-900 p-1 rounded-xl border border-neutral-800 w-full sm:w-auto">
           <button
             onClick={() => setActiveTab('produtos')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-4 min-h-[40px] py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === 'produtos' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-400 hover:text-white'
             }`}
           >
-            Tabela de Produtos ({inventory.length})
+            Produtos ({inventory.length})
           </button>
           <button
             onClick={() => setActiveTab('movimentacoes')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`flex-1 sm:flex-initial px-3 sm:px-4 min-h-[40px] py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
               activeTab === 'movimentacoes' ? 'bg-amber-500 text-neutral-950' : 'text-neutral-400 hover:text-white'
             }`}
           >
-            <History className="w-3.5 h-3.5" />
-            <span>Histórico de Entradas & Saídas</span>
+            <History className="w-3.5 h-3.5 shrink-0" />
+            <span>Histórico</span>
           </button>
         </div>
 
         {activeTab === 'produtos' && (
           <button
             onClick={handleOpenCreateItem}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/10 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/10 cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>Novo Produto / Insumo</span>
           </button>
         )}
@@ -296,11 +296,11 @@ export const TabEstoque: React.FC = () => {
       {activeTab === 'produtos' && (
         <div className="space-y-4">
           {/* Filters & Search */}
-          <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
               <button
                 onClick={() => setFilterType('todos')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                className={`px-3 min-h-[36px] py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'todos' ? 'bg-neutral-800 text-white border border-neutral-700' : 'text-neutral-400'
                 }`}
               >
@@ -308,23 +308,23 @@ export const TabEstoque: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilterType('consumo_interno')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                className={`px-3 min-h-[36px] py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'consumo_interno' ? 'bg-neutral-800 text-white border border-neutral-700' : 'text-neutral-400'
                 }`}
               >
-                Consumo Interno (Lâminas, Golas)
+                Consumo Interno
               </button>
               <button
                 onClick={() => setFilterType('venda_cliente')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                className={`px-3 min-h-[36px] py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'venda_cliente' ? 'bg-neutral-800 text-white border border-neutral-700' : 'text-neutral-400'
                 }`}
               >
-                Revenda (Pomadas, Óleos, Bebidas)
+                Revenda
               </button>
               <button
                 onClick={() => setFilterType('baixo')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
+                className={`px-3 min-h-[36px] py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'baixo' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'text-rose-400'
                 }`}
               >
@@ -332,20 +332,120 @@ export const TabEstoque: React.FC = () => {
               </button>
             </div>
 
-            <div className="relative w-full sm:w-60">
+            <div className="relative w-full lg:w-64">
               <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Buscar por nome ou SKU..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-800 border border-neutral-700 text-white placeholder-neutral-500 outline-none"
+                className="w-full pl-8 pr-3 min-h-[40px] py-1.5 text-xs rounded-xl bg-neutral-800 border border-neutral-700 text-white placeholder-neutral-500 outline-none"
               />
             </div>
           </div>
 
-          {/* Table */}
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+          {/* Mobile Card List (< md) */}
+          <div className="md:hidden space-y-3">
+            {filteredInventory.length === 0 ? (
+              <div className="p-8 text-center rounded-2xl border border-neutral-800 bg-neutral-900/60 text-neutral-400 text-xs leading-relaxed">
+                {inventory.length === 0
+                  ? 'Estoque zerado. Nenhum produto ou insumo cadastrado ainda — clique em "+ Novo Produto / Insumo" para começar.'
+                  : 'Nenhum item encontrado para os filtros aplicados.'}
+              </div>
+            ) : (
+              filteredInventory.map((item) => {
+                const isLow = item.currentStock <= item.minStockAlert;
+                const stockPercentage = item.minStockAlert > 0
+                  ? Math.min(100, (item.currentStock / (item.minStockAlert * 2)) * 100)
+                  : 100;
+
+                return (
+                  <div key={item.id} className="p-4 rounded-2xl border border-neutral-800 bg-neutral-900/80 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10px] text-amber-400 block">{item.sku}</span>
+                        <h4 className="font-bold text-white text-sm truncate">{item.name}</h4>
+                        <span className="text-[11px] text-neutral-400">
+                          {item.type === 'consumo_interno' ? 'Consumo Barbeiro' : 'Venda Cliente'}
+                        </span>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className={`font-accent font-black text-lg ${isLow ? 'text-rose-400' : 'text-white'}`}>
+                          {item.currentStock} {item.unit}
+                        </span>
+                        {isLow && (
+                          <span className="block px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40 mt-0.5">
+                            Baixo
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="w-full h-1.5 rounded-full bg-neutral-800 overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${isLow ? 'bg-rose-500' : 'bg-emerald-500'}`}
+                        style={{ width: `${stockPercentage}%` }}
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] text-neutral-400">
+                      <span>Mín: {item.minStockAlert} {item.unit}</span>
+                      <span>Custo: R$ {item.costPrice.toFixed(2).replace('.', ',')}</span>
+                      {item.sellingPrice ? (
+                        <span className="text-amber-400 font-bold">
+                          Venda: R$ {item.sellingPrice.toFixed(2).replace('.', ',')}
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <div className="pt-2 border-t border-neutral-800 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenMovementModal(item, 'entrada')}
+                          className="px-3 min-h-[38px] py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          + Entrada
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenMovementModal(item, 'saida_venda')}
+                          className="px-3 min-h-[38px] py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          - Saída
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEditItem(item)}
+                          title="Editar Produto"
+                          className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (window.confirm(`Deseja remover ${item.name} do estoque?`)) {
+                              deleteInventoryItem(item.id);
+                            }
+                          }}
+                          title="Excluir"
+                          className="p-2 rounded-lg text-neutral-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table (>= md) */}
+          <div className="hidden md:block rounded-2xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-neutral-300">
                 <thead className="bg-neutral-950/80 text-neutral-400 uppercase text-[10px] tracking-wider border-b border-neutral-800">
@@ -426,7 +526,7 @@ export const TabEstoque: React.FC = () => {
                               type="button"
                               onClick={() => handleOpenMovementModal(item, 'entrada')}
                               title="Adicionar Entrada (+)"
-                              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                             >
                               + Entrada
                             </button>
@@ -434,7 +534,7 @@ export const TabEstoque: React.FC = () => {
                               type="button"
                               onClick={() => handleOpenMovementModal(item, 'saida_venda')}
                               title="Registrar Saída (-)"
-                              className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-bold transition-colors cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
                             >
                               - Saída
                             </button>

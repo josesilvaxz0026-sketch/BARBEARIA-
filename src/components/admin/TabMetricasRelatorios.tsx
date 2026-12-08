@@ -147,9 +147,9 @@ export const TabMetricasRelatorios: React.FC = () => {
   }, [appointments]);
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-6 sm:space-y-8 animate-fade-in">
       {/* Top Header & Filters */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-neutral-900 via-[#131620] to-neutral-900 border border-neutral-800 shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-neutral-900 via-[#131620] to-neutral-900 border border-neutral-800 shadow-xl">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-black uppercase tracking-wider">
@@ -157,7 +157,7 @@ export const TabMetricasRelatorios: React.FC = () => {
             </span>
             <span className="text-xs text-neutral-400">Tempo Real</span>
           </div>
-          <h2 className="font-heading text-2xl font-black text-white uppercase tracking-tight mt-1">
+          <h2 className="font-heading text-xl sm:text-2xl font-black text-white uppercase tracking-tight mt-1">
             Gráficos de Vendas & Fluxo de Clientes
           </h2>
           <p className="text-xs text-neutral-400 mt-0.5">
@@ -166,13 +166,13 @@ export const TabMetricasRelatorios: React.FC = () => {
         </div>
 
         {/* Barber Filter */}
-        <div className="flex items-center gap-2.5 bg-neutral-950/70 p-2 rounded-2xl border border-neutral-800">
+        <div className="flex items-center gap-2 bg-neutral-950/70 p-2 rounded-2xl border border-neutral-800">
           <Filter className="w-4 h-4 text-amber-400 ml-1 shrink-0" />
           <span className="text-xs text-neutral-400 hidden sm:inline">Filtrar por:</span>
           <select
             value={selectedBarberFilter}
             onChange={(e) => setSelectedBarberFilter(e.target.value)}
-            className="bg-neutral-900 border border-neutral-700/80 rounded-xl px-3 py-1.5 text-xs font-semibold text-white outline-none cursor-pointer focus:border-amber-500"
+            className="w-full sm:w-auto bg-neutral-900 border border-neutral-700/80 rounded-xl px-3 py-1.5 text-xs font-semibold text-white outline-none cursor-pointer focus:border-amber-500"
           >
             <option value="all">Toda a Barbearia</option>
             {staff.map((b) => (
@@ -185,85 +185,85 @@ export const TabMetricasRelatorios: React.FC = () => {
       </div>
 
       {/* KPI Highlight Cards with Month-over-Month Comparisons */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Card 1: Faturamento Mensal */}
-        <div className="p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
-              Faturamento no Mês
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
+          <div className="flex items-center justify-between mb-2 sm:mb-3 gap-1">
+            <span className="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-wider truncate">
+              Faturamento Mês
             </span>
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <DollarSign className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+              <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <p className="font-accent font-black text-2xl sm:text-3xl text-white">
+          <p className="font-accent font-black text-xl sm:text-3xl text-white truncate">
             R$ {currentMonth.revenue.toFixed(2).replace('.', ',')}
           </p>
 
-          <div className="flex items-center gap-1.5 mt-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-2 text-xs">
             {revenueDiff >= 0 ? (
-              <span className="inline-flex items-center font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />
+              <span className="inline-flex items-center font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 text-[10px] sm:text-xs">
+                <ArrowUpRight className="w-3 h-3 mr-0.5" />
                 +{revenuePercent}%
               </span>
             ) : (
-              <span className="inline-flex items-center font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
-                <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />
+              <span className="inline-flex items-center font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20 text-[10px] sm:text-xs">
+                <ArrowDownRight className="w-3 h-3 mr-0.5" />
                 {revenuePercent}%
               </span>
             )}
-            <span className="text-neutral-500 text-[11px]">vs. mês anterior (R$ {previousMonth.revenue.toFixed(0)})</span>
+            <span className="text-neutral-500 text-[10px] sm:text-[11px] truncate">vs. ant. (R$ {previousMonth.revenue.toFixed(0)})</span>
           </div>
         </div>
 
         {/* Card 2: Fluxo de Clientes */}
-        <div className="p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
-              Clientes Atendidos
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
+          <div className="flex items-center justify-between mb-2 sm:mb-3 gap-1">
+            <span className="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-wider truncate">
+              Clientes
             </span>
-            <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
-              <Users className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <p className="font-accent font-black text-2xl sm:text-3xl text-white">
+          <p className="font-accent font-black text-xl sm:text-3xl text-white">
             {currentMonth.clientCount}{' '}
-            <span className="text-sm font-normal text-neutral-400">clientes</span>
+            <span className="text-xs sm:text-sm font-normal text-neutral-400">atend.</span>
           </p>
 
-          <div className="flex items-center gap-1.5 mt-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-2 text-xs">
             {clientsDiff >= 0 ? (
-              <span className="inline-flex items-center font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />
+              <span className="inline-flex items-center font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 text-[10px] sm:text-xs">
+                <ArrowUpRight className="w-3 h-3 mr-0.5" />
                 +{clientsPercent}%
               </span>
             ) : (
-              <span className="inline-flex items-center font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">
-                <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />
+              <span className="inline-flex items-center font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20 text-[10px] sm:text-xs">
+                <ArrowDownRight className="w-3 h-3 mr-0.5" />
                 {clientsPercent}%
               </span>
             )}
-            <span className="text-neutral-500 text-[11px]">vs. mês anterior ({previousMonth.clientCount})</span>
+            <span className="text-neutral-500 text-[10px] sm:text-[11px] truncate">vs. ant. ({previousMonth.clientCount})</span>
           </div>
         </div>
 
         {/* Card 3: Ticket Médio */}
-        <div className="p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
+          <div className="flex items-center justify-between mb-2 sm:mb-3 gap-1">
+            <span className="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-wider truncate">
               Ticket Médio
             </span>
-            <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
-              <TrendingUp className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+              <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <p className="font-accent font-black text-2xl sm:text-3xl text-white">
+          <p className="font-accent font-black text-xl sm:text-3xl text-white truncate">
             R$ {currentMonth.averageTicket.toFixed(2).replace('.', ',')}
           </p>
 
-          <div className="flex items-center gap-1.5 mt-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-2 text-xs">
             <span
-              className={`inline-flex items-center font-bold px-2 py-0.5 rounded-full border ${
+              className={`inline-flex items-center font-bold px-2 py-0.5 rounded-full border text-[10px] sm:text-xs ${
                 ticketDiff >= 0
                   ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
                   : 'text-neutral-400 bg-neutral-800 border-neutral-700'
@@ -271,25 +271,25 @@ export const TabMetricasRelatorios: React.FC = () => {
             >
               {ticketDiff >= 0 ? `+R$ ${ticketDiff.toFixed(2)}` : `-R$ ${Math.abs(ticketDiff).toFixed(2)}`}
             </span>
-            <span className="text-neutral-500 text-[11px]">por atendimento</span>
+            <span className="text-neutral-500 text-[10px] sm:text-[11px] truncate">por atend.</span>
           </div>
         </div>
 
         {/* Card 4: Faturamento Histórico Acumulado */}
-        <div className="p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+        <div className="p-3.5 sm:p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
+          <div className="flex items-center justify-between mb-2 sm:mb-3 gap-1">
+            <span className="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-wider truncate">
               Total Acumulado
             </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <Award className="w-4 h-4" />
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <p className="font-accent font-black text-2xl sm:text-3xl text-emerald-400">
+          <p className="font-accent font-black text-xl sm:text-3xl text-emerald-400 truncate">
             R$ {totalRevenueAllTime.toFixed(2).replace('.', ',')}
           </p>
-          <p className="text-neutral-500 text-[11px] mt-2.5">
-            {totalClientsAllTime} atendimentos registrados
+          <p className="text-neutral-500 text-[10px] sm:text-[11px] mt-2 truncate">
+            {totalClientsAllTime} atendimentos
           </p>
         </div>
       </div>

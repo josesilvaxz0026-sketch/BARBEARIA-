@@ -103,20 +103,20 @@ export const HaircutGallery: React.FC<HaircutGalleryProps> = ({ onSelectServiceB
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-2xl w-full bg-neutral-900 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl cursor-default"
+            className="relative max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl cursor-default"
           >
             <button
               onClick={() => setSelectedPhoto(null)}
-              className="absolute top-4 right-4 z-10 p-2 rounded-xl bg-black/60 hover:bg-black text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 p-2 rounded-xl bg-black/60 hover:bg-black text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-full max-h-[60vh] sm:max-h-[65vh] bg-neutral-950 flex items-center justify-center overflow-hidden">
+            <div className="w-full max-h-[55dvh] sm:max-h-[65dvh] bg-neutral-950 flex items-center justify-center overflow-hidden">
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.title}
-                className="w-full max-h-[60vh] sm:max-h-[65vh] object-contain"
+                className="w-full max-h-[55dvh] sm:max-h-[65dvh] object-contain"
               />
             </div>
 

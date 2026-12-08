@@ -202,37 +202,46 @@ export const BarberProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     return INITIAL_STAFF;
   });
 
+  // Safe localStorage helper
+  const safeSetStorage = (key: string, val: unknown) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {
+      // Prevent QuotaExceededError from crashing UI state updates
+    }
+  };
+
   // Sync to localStorage
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SHOP_INFO, JSON.stringify(shopInfo));
+    safeSetStorage(STORAGE_KEYS.SHOP_INFO, shopInfo);
   }, [shopInfo]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.APPOINTMENTS, JSON.stringify(appointments));
+    safeSetStorage(STORAGE_KEYS.APPOINTMENTS, appointments);
   }, [appointments]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SCHEDULE, JSON.stringify(schedule));
+    safeSetStorage(STORAGE_KEYS.SCHEDULE, schedule);
   }, [schedule]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(inventory));
+    safeSetStorage(STORAGE_KEYS.INVENTORY, inventory);
   }, [inventory]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.MOVEMENTS, JSON.stringify(stockMovements));
+    safeSetStorage(STORAGE_KEYS.MOVEMENTS, stockMovements);
   }, [stockMovements]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
+    safeSetStorage(STORAGE_KEYS.SERVICES, services);
   }, [services]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PLANS, JSON.stringify(subscriptionPlans));
+    safeSetStorage(STORAGE_KEYS.PLANS, subscriptionPlans);
   }, [subscriptionPlans]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(staff));
+    safeSetStorage(STORAGE_KEYS.STAFF, staff);
   }, [staff]);
 
   // Admin Auth functions

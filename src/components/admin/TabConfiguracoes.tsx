@@ -130,9 +130,9 @@ export const TabConfiguracoes: React.FC = () => {
       )}
 
       {/* 1. SHOP INFORMATION */}
-      <div className="p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-5">
+      <div className="p-4 sm:p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-5">
         <div className="flex items-center gap-2.5 pb-4 border-b border-neutral-800">
-          <Building className="w-5 h-5 text-amber-400" />
+          <Building className="w-5 h-5 text-amber-400 shrink-0" />
           <div>
             <h3 className="font-heading text-base font-bold text-white uppercase">
               Informações Oficiais da Barbearia
@@ -218,9 +218,9 @@ export const TabConfiguracoes: React.FC = () => {
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              <Save className="w-4 h-4" />
+              <Save className="w-4 h-4 shrink-0" />
               <span>Salvar Dados da Barbearia</span>
             </button>
           </div>
@@ -228,9 +228,9 @@ export const TabConfiguracoes: React.FC = () => {
       </div>
 
       {/* 2. ADMIN SECURITY PIN */}
-      <div className="p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-4">
+      <div className="p-4 sm:p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-4">
         <div className="flex items-center gap-2.5 pb-4 border-b border-neutral-800">
-          <Lock className="w-5 h-5 text-amber-400" />
+          <Lock className="w-5 h-5 text-amber-400 shrink-0" />
           <div>
             <h3 className="font-heading text-base font-bold text-white uppercase">
               Segurança & PIN do Administrador
@@ -267,7 +267,7 @@ export const TabConfiguracoes: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-bold text-xs uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto px-5 min-h-[44px] py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-bold text-xs uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer"
           >
             Alterar PIN
           </button>
@@ -275,9 +275,9 @@ export const TabConfiguracoes: React.FC = () => {
       </div>
 
       {/* 3. BACKUP & SYSTEM RECOVERY */}
-      <div className="p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-4">
+      <div className="p-4 sm:p-6 rounded-3xl bg-neutral-900 border border-neutral-800 space-y-4">
         <div className="flex items-center gap-2.5 pb-4 border-b border-neutral-800">
-          <Download className="w-5 h-5 text-amber-400" />
+          <Download className="w-5 h-5 text-amber-400 shrink-0" />
           <div>
             <h3 className="font-heading text-base font-bold text-white uppercase">
               Backup e Exportação de Dados
@@ -288,35 +288,35 @@ export const TabConfiguracoes: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
           <button
             onClick={handleExport}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer"
           >
-            <Download className="w-4 h-4 text-amber-400" />
-            <span>Baixar Arquivo de Backup (JSON)</span>
+            <Download className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>Baixar Backup (JSON)</span>
           </button>
 
-          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer">
-            <Upload className="w-4 h-4 text-sky-400" />
-            <span>Restaurar de Arquivo JSON</span>
+          <label className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+            <Upload className="w-4 h-4 text-sky-400 shrink-0" />
+            <span>Restaurar Backup (JSON)</span>
             <input type="file" accept=".json" onChange={handleImport} className="hidden" />
           </label>
 
-          <div className="flex flex-wrap items-center gap-2 ml-auto">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:ml-auto">
             <button
               onClick={handleClearNumbers}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4 text-amber-400" />
+              <RefreshCw className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Zerar Números & Estoque</span>
             </button>
 
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold transition-colors cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4 text-rose-400" />
+              <RefreshCw className="w-4 h-4 text-rose-400 shrink-0" />
               <span>Restaurar Tudo ao Padrão</span>
             </button>
           </div>

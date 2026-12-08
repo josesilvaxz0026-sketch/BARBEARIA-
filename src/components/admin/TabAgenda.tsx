@@ -100,56 +100,56 @@ export const TabAgenda: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Top Controls & Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <p className="text-xs text-neutral-400">Total Agendados Hoje</p>
-          <p className="text-2xl font-black text-white font-accent mt-1">
-            {dayAppointments.length} clientes
+    <div className="space-y-4 sm:space-y-6">
+      {/* Top Controls & Metrics - Compact 2-col layout on mobile */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <p className="text-[11px] sm:text-xs text-neutral-400">Agendados Hoje</p>
+          <p className="text-xl sm:text-2xl font-black text-white font-accent mt-0.5 sm:mt-1">
+            {dayAppointments.length} <span className="text-xs font-sans font-medium text-neutral-400">clientes</span>
           </p>
         </div>
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <p className="text-xs text-neutral-400">Faturamento Previsto</p>
-          <p className="text-2xl font-black text-amber-400 font-accent mt-1">
-            R$ {totalFaturamento.toFixed(2).replace('.', ',')}
-          </p>
-        </div>
-        <div className="p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
-          <p className="text-xs text-neutral-400">Concluídos</p>
-          <p className="text-2xl font-black text-emerald-400 font-accent mt-1">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800">
+          <p className="text-[11px] sm:text-xs text-neutral-400">Concluídos</p>
+          <p className="text-xl sm:text-2xl font-black text-emerald-400 font-accent mt-0.5 sm:mt-1">
             {dayAppointments.filter((a) => a.status === 'concluido').length}
           </p>
         </div>
-        <div className="flex items-center">
+        <div className="col-span-2 md:col-span-1 p-3.5 sm:p-4 rounded-2xl bg-neutral-900 border border-neutral-800 flex md:block items-center justify-between">
+          <p className="text-xs text-neutral-400">Faturamento Previsto</p>
+          <p className="text-xl sm:text-2xl font-black text-amber-400 font-accent md:mt-1">
+            R$ {totalFaturamento.toFixed(2).replace('.', ',')}
+          </p>
+        </div>
+        <div className="col-span-2 md:col-span-1 flex items-center">
           <button
             onClick={() => setIsManualModalOpen(true)}
-            className="w-full h-full min-h-[58px] flex items-center justify-center gap-2 p-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/10 cursor-pointer"
+            className="w-full h-full min-h-[48px] sm:min-h-[58px] flex items-center justify-center gap-2 p-3.5 sm:p-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-500/10 cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>Novo Agendamento Manual</span>
           </button>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="p-3.5 sm:p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex flex-col lg:flex-row lg:items-center gap-2.5 sm:gap-3 justify-between">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           {/* Date Selector */}
-          <div className="flex items-center gap-1.5 bg-neutral-800/80 px-3 py-1.5 rounded-xl border border-neutral-700">
-            <Calendar className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-1.5 bg-neutral-800/80 px-3 min-h-[40px] py-1.5 rounded-xl border border-neutral-700 min-w-0">
+            <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
             <input
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="bg-transparent text-xs text-white outline-none font-medium"
+              className="bg-transparent text-xs text-white outline-none font-medium w-full min-w-0"
             />
           </div>
 
           {/* Quick Date buttons */}
           <button
             onClick={() => setSelectedDate(todayStr)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3 min-h-[40px] py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
               selectedDate === todayStr ? 'bg-amber-500 text-neutral-950' : 'bg-neutral-800 text-neutral-300'
             }`}
           >
@@ -160,7 +160,7 @@ export const TabAgenda: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-neutral-800 text-xs text-neutral-200 border border-neutral-700 rounded-xl px-3 py-1.5 outline-none cursor-pointer"
+            className="bg-neutral-800 text-xs text-neutral-200 border border-neutral-700 rounded-xl px-3 min-h-[40px] py-1.5 outline-none cursor-pointer w-full sm:w-auto"
           >
             <option value="todos">Todos os Status</option>
             <option value="confirmado">Confirmados</option>
@@ -173,7 +173,7 @@ export const TabAgenda: React.FC = () => {
           <select
             value={barberFilter}
             onChange={(e) => setBarberFilter(e.target.value)}
-            className="bg-neutral-800 text-xs text-neutral-200 border border-neutral-700 rounded-xl px-3 py-1.5 outline-none cursor-pointer"
+            className="bg-neutral-800 text-xs text-neutral-200 border border-neutral-700 rounded-xl px-3 min-h-[40px] py-1.5 outline-none cursor-pointer w-full sm:w-auto"
           >
             <option value="todos">Todos os Barbeiros</option>
             {staff.map((b) => (
@@ -185,14 +185,14 @@ export const TabAgenda: React.FC = () => {
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-60">
+        <div className="relative w-full lg:w-64">
           <Search className="w-3.5 h-3.5 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Buscar por cliente, código ou fone..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-neutral-800/80 border border-neutral-700 text-white placeholder-neutral-500 outline-none"
+            className="w-full pl-8 pr-3 min-h-[40px] py-1.5 text-xs rounded-xl bg-neutral-800/80 border border-neutral-700 text-white placeholder-neutral-500 outline-none"
           />
         </div>
       </div>

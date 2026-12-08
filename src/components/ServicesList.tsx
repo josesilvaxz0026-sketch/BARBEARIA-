@@ -53,7 +53,7 @@ export const ServicesList: React.FC<ServicesListProps> = ({ onSelectService }) =
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 min-h-[40px] py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                 selectedCategory === cat.id
                   ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20'
                   : 'bg-neutral-900 text-neutral-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
@@ -148,7 +148,7 @@ export const ServicesList: React.FC<ServicesListProps> = ({ onSelectService }) =
               key={plan.id}
               className={`relative flex flex-col justify-between p-6 sm:p-7 rounded-3xl transition-all duration-300 ${
                 plan.highlight
-                  ? 'bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-950 border-2 border-amber-500 shadow-2xl shadow-amber-500/10 scale-102 sm:-translate-y-2'
+                  ? 'bg-gradient-to-b from-neutral-900 via-neutral-900 to-neutral-950 border-2 border-amber-500 shadow-2xl shadow-amber-500/10 md:scale-[1.02] md:-translate-y-2'
                   : 'bg-neutral-900/70 border border-neutral-800 hover:border-neutral-700'
               }`}
             >

@@ -53,7 +53,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-sm bg-[#0e1015] border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden my-auto text-neutral-100 flex flex-col p-6">
+      <div className="relative w-full max-w-sm bg-[#0e1015] border border-neutral-800 rounded-3xl shadow-2xl overflow-y-auto max-h-[92dvh] my-auto text-neutral-100 flex flex-col p-5 sm:p-6">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -63,9 +63,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
         </button>
 
         {/* Header with Logo */}
-        <div className="text-center mb-6">
+        <div className="text-center mb-5 sm:mb-6">
           <div className="inline-flex justify-center mb-3">
-            <Logo size={52} />
+            <Logo className="h-12" />
           </div>
           <h2 className="font-heading text-lg font-black text-white uppercase tracking-wider">
             Painel da Barbearia

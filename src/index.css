@@ -7,9 +7,21 @@
     --font-accent: 'Oswald', sans-serif;
   }
 
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Evita zoom automático indesejado no Safari iOS ao tocar em campos de formulário */
+  @media (max-width: 640px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   /* Custom scrollbar for dark modern barbershop look */
@@ -35,5 +47,14 @@
 
 .font-accent {
   font-family: var(--font-accent);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 

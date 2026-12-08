@@ -43,11 +43,11 @@ export const MyAppointmentsModal: React.FC<MyAppointmentsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-[#0f1117] border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden my-auto text-neutral-100 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-lg bg-[#0f1117] border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden my-auto text-neutral-100 flex flex-col max-h-[90dvh]">
         {/* Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-neutral-800 flex items-center justify-between bg-[#13161f]">
-          <div className="flex items-center gap-3">
-            <Logo size={32} />
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-neutral-800 flex items-center justify-between gap-2 bg-[#13161f]">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <Logo className="h-8 shrink-0" />
             <div>
               <h2 className="font-heading text-base font-bold text-white uppercase tracking-wide">
                 Consultar Meus Agendamentos

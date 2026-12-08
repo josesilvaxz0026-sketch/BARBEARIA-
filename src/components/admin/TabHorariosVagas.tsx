@@ -51,14 +51,14 @@ export const TabHorariosVagas: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Introduction Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-neutral-900 to-[#12151e] border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-neutral-900 to-[#12151e] border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <span className="text-amber-400 font-extrabold text-xs uppercase tracking-wider block mb-1">
             Controle Total de Capacidade
           </span>
-          <h2 className="font-heading text-xl font-black text-white uppercase">
+          <h2 className="font-heading text-lg sm:text-xl font-black text-white uppercase">
             Horários de Funcionamento & Vagas por Horário
           </h2>
           <p className="text-xs text-neutral-400 mt-1 max-w-2xl leading-relaxed">
@@ -81,7 +81,7 @@ export const TabHorariosVagas: React.FC = () => {
             key={day.dayOfWeek}
             type="button"
             onClick={() => setActiveDayOfWeek(day.dayOfWeek)}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+            className={`px-3.5 sm:px-4 min-h-[40px] py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap ${
               activeDayOfWeek === day.dayOfWeek
                 ? 'bg-amber-500 text-neutral-950 shadow-md shadow-amber-500/20'
                 : 'bg-neutral-900 text-neutral-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
@@ -96,7 +96,7 @@ export const TabHorariosVagas: React.FC = () => {
       </div>
 
       {/* Main Configuration Card for the Selected Day */}
-      <div className="p-6 rounded-3xl bg-neutral-900/90 border border-neutral-800 space-y-6">
+      <div className="p-4 sm:p-6 rounded-3xl bg-neutral-900/90 border border-neutral-800 space-y-6">
         {/* Header Toggle */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-neutral-800">
           <div>

@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   )}`;
 
   return (
-    <footer className="bg-[#07080a]/90 backdrop-blur-[2px] border-t border-neutral-800/80 text-neutral-400 text-xs pt-16 pb-12">
+    <footer className="bg-[#07080a]/90 backdrop-blur-[2px] border-t border-neutral-800/80 text-neutral-400 text-xs pt-12 sm:pt-16 pb-24 sm:pb-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-neutral-800/80">
           {/* Col 1: Brand & Logo */}

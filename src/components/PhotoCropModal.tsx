@@ -29,19 +29,60 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({ isOpen, onClose,
 
   if (!isOpen || !barber) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
+  const compressImageFile = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Falha ao ler a imagem.'));
       reader.onload = (event) => {
-        if (event.target?.result) {
-          setImageSrc(event.target.result as string);
-          setScale(1);
-          setOffsetX(0);
-          setOffsetY(0);
+        const result = event.target?.result as string;
+        if (!result) {
+          reject(new Error('Imagem vazia.'));
+          return;
         }
+        const img = new Image();
+        img.onerror = () => resolve(result);
+        img.onload = () => {
+          const MAX_SIZE = 512;
+          let { width, height } = img;
+          if (width > MAX_SIZE || height > MAX_SIZE) {
+            if (width > height) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            } else {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(result);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+          resolve(compressed);
+        };
+        img.src = result;
       };
       reader.readAsDataURL(file);
+    });
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      try {
+        const optimizedSrc = await compressImageFile(file);
+        setImageSrc(optimizedSrc);
+        setScale(1);
+        setOffsetX(0);
+        setOffsetY(0);
+      } catch {
+        // Ignore invalid image read
+      }
     }
   };
 
@@ -63,8 +104,8 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({ isOpen, onClose,
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-lg bg-[#0e1015] border border-neutral-800 rounded-3xl p-6 shadow-2xl my-auto text-neutral-100 flex flex-col space-y-5">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-[#0e1015] border border-neutral-800 rounded-3xl p-4 sm:p-6 shadow-2xl my-auto text-neutral-100 flex flex-col space-y-4 sm:space-y-5 max-h-[90dvh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
           <div>
